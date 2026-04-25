@@ -1,65 +1,94 @@
-import Image from "next/image";
+import Navigation from "@/components/Navigation";
+import CanvasSequence from "@/components/CanvasSequence";
+import StoryBlock from "@/components/StoryBlock";
+import FeatureBento from "@/components/FeatureBento";
+import ProductLineup from "@/components/ProductLineup";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="relative bg-[#050505]">
+      <Navigation />
+
+      {/* ── Hero: Autoplay Canvas Sequence ── */}
+      <CanvasSequence />
+
+      {/* ── Deep Dive: Engineering & Audio ── */}
+      <div className="relative z-10 w-full flex flex-col">
+
+        {/* Engineering Deep Dive */}
+        <StoryBlock
+          alignment="left"
+          headline="Precision-engineered for silence."
+          subheadline={
+            <>
+              <p>Custom drivers, sealed acoustic chambers, and optimized airflow deliver studio-grade clarity.</p>
+              <p>Every component is tuned for balance, power, and comfort—hour after hour.</p>
+            </>
+          }
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+        {/* Technical Grid (New) */}
+        <FeatureBento />
+
+        {/* Noise Cancelling Story */}
+        <StoryBlock
+          alignment="right"
+          headline="Adaptive noise cancelling, redefined."
+          subheadline={
+            <>
+              <p>Multi-microphone array listens in every direction.</p>
+              <p>Real-time noise analysis adjusts to your environment.</p>
+              <p>Your music stays pure—planes, trains, and crowds fade away.</p>
+            </>
+          }
+        />
+
+        {/* Product ecosystem showcase (New) */}
+        <ProductLineup />
+
+        {/* Final Product Story */}
+        <StoryBlock
+          alignment="left"
+          headline="Immersive, lifelike sound."
+          className="lg:ml-[10%]"
+          subheadline={
+            <>
+              <p>High-performance drivers unlock detail, depth, and texture in every track.</p>
+              <p>AI-enhanced upscaling restores clarity to compressed audio, so every note feels alive.</p>
+            </>
+          }
+        />
+
+        {/* Final Call to Action */}
+        <StoryBlock
+          alignment="center"
+          headline="Hear everything. Feel nothing else."
+          className="mb-24"
+          subheadline={
+            <div className="flex flex-col items-center">
+              <p className="mb-10 text-white/40">WH‑1000XM6. Designed for focus, crafted for comfort.</p>
+              <div className="flex flex-col sm:flex-row items-center gap-6 pointer-events-auto">
+                <button className="px-10 py-5 text-lg font-bold text-white glass-card rounded-full hover:bg-white/10 transition-all">
+                  See full specs
+                </button>
+                <button className="px-10 py-5 text-lg font-bold text-white rounded-full bg-gradient-to-r from-sony-blue to-sony-cyan shadow-[0_0_30px_rgba(0,80,255,0.4)] hover:shadow-[0_0_50px_rgba(0,80,255,0.6)] transition-all transform hover:-translate-y-1">
+                  Experience WH‑1000XM6
+                </button>
+              </div>
+            </div>
+          }
+        />
+      </div>
+
+      {/* Footer Branding */}
+      <footer className="py-20 px-8 lg:px-24 border-t border-white/5 flex flex-col items-center gap-8">
+        <span className="font-monospace text-[10px] tracking-[1em] uppercase text-white/20">Sony</span>
+        <div className="flex gap-12 text-[10px] uppercase tracking-widest font-bold text-white/30">
+          <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+          <a href="#" className="hover:text-white transition-colors">Cookie Settings</a>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </footer>
+    </main>
   );
 }
